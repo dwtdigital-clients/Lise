@@ -71,6 +71,20 @@
 .groupe span{color:var(--accent);font-weight:700;}
 .saveurs + .groupe{margin-top:14px;}
 .saveurs.deux{grid-template-columns:repeat(2,minmax(0,1fr));}
+/* Cookie builder : steppers par saveur */
+.cookie-grid{display:flex;flex-direction:column;gap:8px;}
+.cookie-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);transition:border-color .2s,background .2s;}
+.cookie-row.active{border-color:var(--accent);background:var(--rose-soft);}
+.cookie-nom{flex:1;font-weight:500;font-size:14.5px;line-height:1.3;}
+.stepper{display:inline-flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex-shrink:0;}
+.stepper-btn{width:36px;height:36px;border:0;background:transparent;font-size:18px;font-weight:600;color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;font-family:var(--font);}
+.stepper-btn:hover{background:var(--rose-soft);}
+.stepper-btn:active{background:var(--accent);color:#fff;}
+.stepper-val{min-width:32px;text-align:center;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;user-select:none;}
+.cookie-base{width:100%;padding-top:6px;}
+.cookie-base label{font-size:13px;font-weight:500;color:var(--text-muted);display:flex;align-items:center;gap:8px;}
+.cookie-base select{font-family:var(--font);font-size:13.5px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);}
+.cookie-total{font-weight:700;font-size:15px;padding:10px 0 0;color:var(--accent);font-variant-numeric:tabular-nums;}
 .offre{display:flex;align-items:center;gap:10px;background:var(--rose-soft);border:1.5px dashed var(--accent);color:var(--accent);border-radius:var(--r-sm);padding:10px 14px;margin:2px 0 12px;font-size:14px;font-weight:600;line-height:1.35;}
 .offre svg{flex-shrink:0;}
 .tarifs .offre{margin:12px 0 0;font-size:13px;}
@@ -154,7 +168,7 @@
             <p class="g-titre" id="g1-titre" hidden>Gâteau 1</p>
             <div class="row2">
               <div class="field">
-                <label for="type">Type de gâteau <span class="req">*</span></label>
+                <label for="type">Type de g&acirc;teau ou cookies <span class="req">*</span></label>
                 <select id="type" name="type" required>
                   <option value="">Choisir…</option>
                   <option value="layer">Layer cake</option>
@@ -164,7 +178,7 @@
                   <option value="autre">Autre pâtisserie</option>
                 </select>
               </div>
-              <div class="field">
+              <div class="field" id="champ-parts">
                 <label for="parts" id="lbl-parts">Nombre de parts <span class="req">*</span></label>
                 <select id="parts" name="parts" required>
                   <option value="">Choisir…</option>
@@ -195,23 +209,22 @@
                 <label class="autre"><input type="radio" name="saveur" value="autre"><span>Autre, précisez</span></label>
               </div>
             </div>
-            <div class="field" id="champ-cookies" data-repere="Saveurs des cookies" hidden>
-              <span class="lbl" id="lbl-cookie">Saveur du cookie <span class="req">*</span></span>
+            <div class="field" id="champ-cookies" data-repere="Cookie builder" hidden>
+              <span class="lbl" id="lbl-cookie">Composez votre assortiment <span class="req">*</span></span>
               <p class="offre" data-repere="Offre cookies"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span>Offre : 3 cookies achetés, le 4<sup>e</sup> offert</span></p>
-              <div role="radiogroup" aria-labelledby="lbl-cookie">
-                <p class="groupe">Les classiques <span>3 € pièce</span></p>
-                <div class="saveurs">
-                  <label><input type="radio" name="cookie" value="Chocolat blanc"><span>Chocolat blanc</span></label>
-                  <label><input type="radio" name="cookie" value="Trois chocolat"><span>Trois chocolat</span></label>
-                  <label><input type="radio" name="cookie" value="Framboise-chocolat blanc"><span>Framboise-chocolat blanc</span></label>
-                </div>
-                <p class="groupe">Les gourmands fourrés <span>4 € pièce</span></p>
-                <div class="saveurs">
-                  <label><input type="radio" name="cookie" value="Nutella"><span>Nutella</span></label>
-                  <label><input type="radio" name="cookie" value="Spéculoos"><span>Spéculoos</span></label>
-                  <label><input type="radio" name="cookie" value="Pistache"><span>Pistache</span></label>
-                </div>
+              <p class="groupe">Les classiques <span>3 € pièce</span></p>
+              <div class="cookie-grid">
+                <div class="cookie-row" data-cookie="Chocolat blanc"><span class="cookie-nom">Chocolat blanc</span><div class="stepper"><button type="button" class="stepper-btn stepper-moins" aria-label="Retirer">&minus;</button><span class="stepper-val">0</span><button type="button" class="stepper-btn stepper-plus" aria-label="Ajouter">+</button></div></div>
+                <div class="cookie-row" data-cookie="Trois chocolat"><span class="cookie-nom">Trois chocolat</span><div class="stepper"><button type="button" class="stepper-btn stepper-moins" aria-label="Retirer">&minus;</button><span class="stepper-val">0</span><button type="button" class="stepper-btn stepper-plus" aria-label="Ajouter">+</button></div></div>
+                <div class="cookie-row" data-cookie="Framboise-chocolat blanc"><span class="cookie-nom">Framboise-chocolat blanc</span><div class="stepper"><button type="button" class="stepper-btn stepper-moins" aria-label="Retirer">&minus;</button><span class="stepper-val">0</span><button type="button" class="stepper-btn stepper-plus" aria-label="Ajouter">+</button></div></div>
               </div>
+              <p class="groupe">Les gourmands fourrés <span>4 € pièce</span></p>
+              <div class="cookie-grid">
+                <div class="cookie-row" data-cookie="Nutella"><span class="cookie-nom">Nutella</span><div class="stepper"><button type="button" class="stepper-btn stepper-moins" aria-label="Retirer">&minus;</button><span class="stepper-val">0</span><button type="button" class="stepper-btn stepper-plus" aria-label="Ajouter">+</button></div><div class="cookie-base" hidden><label>Base : <select class="cb-base"><option value="">Choisir…</option><option value="Chocolat noir">Chocolat noir</option><option value="Chocolat blanc">Chocolat blanc</option></select></label></div></div>
+                <div class="cookie-row" data-cookie="Spéculoos"><span class="cookie-nom">Spéculoos</span><div class="stepper"><button type="button" class="stepper-btn stepper-moins" aria-label="Retirer">&minus;</button><span class="stepper-val">0</span><button type="button" class="stepper-btn stepper-plus" aria-label="Ajouter">+</button></div><div class="cookie-base" hidden><label>Base : <select class="cb-base"><option value="">Choisir…</option><option value="Chocolat noir">Chocolat noir</option><option value="Chocolat blanc">Chocolat blanc</option></select></label></div></div>
+                <div class="cookie-row" data-cookie="Pistache"><span class="cookie-nom">Pistache</span><div class="stepper"><button type="button" class="stepper-btn stepper-moins" aria-label="Retirer">&minus;</button><span class="stepper-val">0</span><button type="button" class="stepper-btn stepper-plus" aria-label="Ajouter">+</button></div><div class="cookie-base" hidden><label>Base : <select class="cb-base"><option value="">Choisir…</option><option value="Chocolat noir">Chocolat noir</option><option value="Chocolat blanc">Chocolat blanc</option></select></label></div></div>
+              </div>
+              <div class="cookie-total" id="cookie-total-1">0 cookie · 0 €</div>
             </div>
             <div class="field" id="champ-base" data-repere="Base du cookie fourré" hidden>
               <span class="lbl" id="lbl-base">Base du cookie fourré <span class="req">*</span></span>
@@ -227,7 +240,7 @@
             <div id="autres-gateaux"></div>
             <div class="ajout-box" data-repere="Ajouter un autre gâteau">
               <button type="button" class="ajout" id="ajout-gateau"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ajouter un autre gâteau</button>
-              <span class="aide" id="ajout-aide">Pour un deuxième gâteau ou une autre saveur de cookies.</span>
+              <span class="aide" id="ajout-aide">Pour ajouter un autre g&acirc;teau &agrave; votre commande.</span>
             </div>
             <div class="field">
               <label for="date">Date souhaitée <span class="req">*</span></label>
@@ -387,19 +400,71 @@
   }
   var PRIX_COOKIE = { "Chocolat blanc": 3, "Trois chocolat": 3, "Framboise-chocolat blanc": 3, "Nutella": 4, "Spéculoos": 4, "Pistache": 4 };
   var GOURMANDS = { "Nutella": true, "Spéculoos": true, "Pistache": true };
-  var MSG_COOKIES = "Cookies de 100 g : 3 € pièce (classiques) ou 4 € pièce (gourmands fourrés). Choisissez la saveur et le nombre.";
+  var MSG_COOKIES = "Cookies de 100 g : 3 € pièce (classiques) ou 4 € pièce (gourmands fourrés). Composez votre assortiment ci-dessus.";
+  function collectCookies(container) {
+    var result = [];
+    container.querySelectorAll(".cookie-row").forEach(function (row) {
+      var qty = parseInt(row.querySelector(".stepper-val").textContent, 10) || 0;
+      if (qty > 0) {
+        var baseSel = row.querySelector(".cb-base");
+        result.push({ saveur: row.getAttribute("data-cookie"), qty: qty, base: baseSel ? baseSel.value : "" });
+      }
+    });
+    return result;
+  }
+  function majCookieTotal(container) {
+    var el = container.querySelector(".cookie-total");
+    if (!el) return;
+    var cks = collectCookies(container), nb = 0, prix = 0;
+    cks.forEach(function (c) { nb += c.qty; prix += c.qty * (PRIX_COOKIE[c.saveur] || 0); });
+    el.textContent = nb + (nb > 1 ? " cookies" : " cookie") + " · " + prix + " €";
+  }
+  function wireStepper(container) {
+    container.querySelectorAll(".stepper-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var row = btn.closest(".cookie-row");
+        var val = row.querySelector(".stepper-val");
+        var n = parseInt(val.textContent, 10) || 0;
+        n = Math.max(0, Math.min(99, n + (btn.classList.contains("stepper-plus") ? 1 : -1)));
+        val.textContent = n;
+        row.classList.toggle("active", n > 0);
+        var baseBox = row.querySelector(".cookie-base");
+        if (baseBox) baseBox.hidden = n === 0;
+        majCookieTotal(container);
+        majEstim();
+      });
+    });
+    container.querySelectorAll(".cb-base").forEach(function (sel) { sel.addEventListener("change", majEstim); });
+  }
+  function cookieBuilderHTML(totalId) {
+    var h = '<p class="groupe">Les classiques <span>3 €/pièce</span></p><div class="cookie-grid">';
+    ["Chocolat blanc", "Trois chocolat", "Framboise-chocolat blanc"].forEach(function (nom) {
+      h += '<div class="cookie-row" data-cookie="' + nom + '"><span class="cookie-nom">' + nom + '</span><div class="stepper"><button type="button" class="stepper-btn stepper-moins" aria-label="Retirer">−</button><span class="stepper-val">0</span><button type="button" class="stepper-btn stepper-plus" aria-label="Ajouter">+</button></div></div>';
+    });
+    h += '</div><p class="groupe">Les gourmands fourrés <span>4 €/pièce</span></p><div class="cookie-grid">';
+    ["Nutella", "Spéculoos", "Pistache"].forEach(function (nom) {
+      h += '<div class="cookie-row" data-cookie="' + nom + '"><span class="cookie-nom">' + nom + '</span><div class="stepper"><button type="button" class="stepper-btn stepper-moins" aria-label="Retirer">−</button><span class="stepper-val">0</span><button type="button" class="stepper-btn stepper-plus" aria-label="Ajouter">+</button></div><div class="cookie-base" hidden><label>Base : <select class="cb-base"><option value="">Choisir…</option><option value="Chocolat noir">Chocolat noir</option><option value="Chocolat blanc">Chocolat blanc</option></select></label></div></div>';
+    });
+    h += '</div><div class="cookie-total" id="' + totalId + '">0 cookie · 0 €</div>';
+    return h;
+  }
   function nbCookies(v) { var n = parseInt(String(v || "").slice(1), 10); return isNaN(n) ? 0 : n; }
   function prixLigne(g) {
-    if (g.type === "cookies") { var n = nbCookies(g.parts), pu = PRIX_COOKIE[g.saveur]; return n && pu ? n * pu : 0; }
+    if (g.type === "cookies") {
+      if (!g.cookies || !g.cookies.length) return 0;
+      var t = 0; g.cookies.forEach(function (c) { t += c.qty * (PRIX_COOKIE[c.saveur] || 0); }); return t;
+    }
     return PRIX[g.parts] || 0;
   }
   /* Offre : 3 cookies achetés, le 4e offert (toutes saveurs confondues, les moins chers sont offerts) */
   function offreCookies(gs) {
     var pus = [];
     gs.forEach(function (g) {
-      if (g.type !== "cookies") return;
-      var n = nbCookies(g.parts), pu = PRIX_COOKIE[g.saveur];
-      if (n && pu) for (var i = 0; i < n; i++) pus.push(pu);
+      if (g.type !== "cookies" || !g.cookies) return;
+      g.cookies.forEach(function (c) {
+        var pu = PRIX_COOKIE[c.saveur];
+        if (c.qty && pu) for (var i = 0; i < c.qty; i++) pus.push(pu);
+      });
     });
     pus.sort(function (a, b) { return a - b; });
     var offerts = Math.floor(pus.length / 4), remise = 0;
@@ -407,7 +472,13 @@
     return { nb: pus.length, offerts: offerts, remise: remise };
   }
   function libOfferts(o) { return o.offerts + (o.offerts > 1 ? " cookies offerts" : " cookie offert") + " (−" + o.remise + " €)"; }
-  function detLigne(g) { return g.type === "cookies" ? nbCookies(g.parts) + " × " + PRIX_COOKIE[g.saveur] + " €" : PRIX[g.parts] + " €"; }
+  function detLigne(g) {
+    if (g.type === "cookies" && g.cookies) {
+      var parts = []; g.cookies.forEach(function (c) { parts.push(c.qty + "×" + PRIX_COOKIE[c.saveur] + " €"); });
+      return parts.join(" + ");
+    }
+    return PRIX[g.parts] + " €";
+  }
   function optionsCookies() {
     var h = '<option value="">Choisir…</option><optgroup label="Les classiques (3 € pièce)">';
     Object.keys(PRIX_COOKIE).forEach(function (k, i) {
@@ -457,8 +528,11 @@
     if (gs.length > 1) {
       $("estim-sub").textContent = total ? "Total de base : " + det.join(" + ") + (o.remise ? " − " + o.remise + " €" : "") + (horsTotal.length ? " (sans compter " + horsTotal.join(" ni ") + ")" : "") + fin + txtOffre + astuce : (cookiesIncomplets && !sansTaille ? MSG_COOKIES : "Choisissez le nombre de parts pour voir le tarif de base.");
     } else if (type.value === "cookies") {
-      var g1 = gs[0], n1 = nbCookies(g1.parts), pu1 = PRIX_COOKIE[g1.saveur];
-      $("estim-sub").textContent = total ? n1 + (n1 > 1 ? " cookies " : " cookie ") + g1.saveur + " × " + pu1 + " € (100 g pièce)" + (o.offerts ? " = " + (n1 * pu1) + " €." : ".") + txtOffre + astuce : (g1.parts === "c-plus" && pu1 ? "Plus de 30 cookies à " + pu1 + " € pièce : précisez le nombre dans le message (offre 3 achetés, le 4e offert)." : MSG_COOKIES);
+      var g1 = gs[0];
+      if (total && g1.cookies && g1.cookies.length) {
+        var desc = []; g1.cookies.forEach(function (c) { desc.push(c.qty + "× " + c.saveur); });
+        $("estim-sub").textContent = desc.join(", ") + " (100 g pièce)." + txtOffre + astuce;
+      } else { $("estim-sub").textContent = MSG_COOKIES; }
     } else {
       var p = PRIX[parts.value];
       $("estim-sub").textContent = p ? "Tarif de base pour " + LIB_PARTS[parts.value] + FIN_ESTIM : (parts.value === "nsp" ? "Lise vous conseillera la bonne taille selon le nombre d'invités." : "Choisissez le nombre de parts pour voir le tarif de base.");
@@ -470,15 +544,39 @@
   var autres = $("autres-gateaux"), ajout = $("ajout-gateau"), MAX_GATEAUX = 6, compteurG = 1;
   function gateaux() {
     var ck1 = type.value === "cookies";
-    var r = form.querySelector(ck1 ? "input[name=cookie]:checked" : "input[name=saveur]:checked"), rb = form.querySelector("input[name=base]:checked");
-    var liste = [{ num: 1, type: type.value, parts: parts.value, saveur: r ? r.value : "", base: ck1 && rb ? rb.value : "", prec: $("saveur-autre").value.trim() }];
+    var g1;
+    if (ck1) {
+      var cks = collectCookies($("champ-cookies"));
+      var totalN = 0; cks.forEach(function (c) { totalN += c.qty; });
+      g1 = { num: 1, type: "cookies", cookies: cks, totalCookies: totalN, prec: $("saveur-autre").value.trim() };
+    } else {
+      var r = form.querySelector("input[name=saveur]:checked");
+      g1 = { num: 1, type: type.value, parts: parts.value, saveur: r ? r.value : "", base: "", prec: $("saveur-autre").value.trim() };
+    }
+    var liste = [g1];
     autres.querySelectorAll(".gateau").forEach(function (b, i) {
-      liste.push({ num: i + 2, bloc: b, type: b.querySelector(".g-type").value, parts: b.querySelector(".g-parts").value, saveur: b.querySelector(".g-saveur").value, base: b.querySelector(".g-base").value, prec: b.querySelector(".g-prec").value.trim() });
+      var gType = b.querySelector(".g-type").value;
+      var cb = b.querySelector(".cookie-builder");
+      if (gType === "cookies" && cb) {
+        var cksB = collectCookies(cb);
+        var totalB = 0; cksB.forEach(function (c) { totalB += c.qty; });
+        liste.push({ num: i + 2, bloc: b, type: "cookies", cookies: cksB, totalCookies: totalB, prec: b.querySelector(".g-prec").value.trim() });
+      } else {
+        liste.push({ num: i + 2, bloc: b, type: gType, parts: b.querySelector(".g-parts").value, saveur: b.querySelector(".g-saveur").value, base: b.querySelector(".g-base").value, prec: b.querySelector(".g-prec").value.trim() });
+      }
     });
     return liste;
   }
   function libSaveur(g) {
-    if (g.type === "cookies") return g.saveur + (GOURMANDS[g.saveur] ? " (fourré), base " + g.base.toLowerCase() : "") + (g.prec ? " (précision : " + g.prec + ")" : "");
+    if (g.type === "cookies" && g.cookies) {
+      var parts = [];
+      g.cookies.forEach(function (c) {
+        var txt = c.qty + "× " + c.saveur;
+        if (GOURMANDS[c.saveur] && c.base) txt += " (base " + c.base.toLowerCase() + ")";
+        parts.push(txt);
+      });
+      return parts.join(", ") + (g.prec ? " — " + g.prec : "");
+    }
     return g.saveur === "autre" ? "Autre — " + g.prec : g.saveur + (g.prec ? " (précision : " + g.prec + ")" : "");
   }
   function renumeroter() {
@@ -487,7 +585,7 @@
     $("g1-titre").hidden = blocs.length === 0;
     var plein = blocs.length + 1 >= MAX_GATEAUX;
     ajout.hidden = plein;
-    $("ajout-aide").textContent = plein ? "6 au maximum par commande : pour plus, précisez-le dans le message." : "Pour un deuxième gâteau ou une autre saveur de cookies.";
+    $("ajout-aide").textContent = plein ? "6 au maximum par commande : pour plus, précisez-le dans le message." : "Pour ajouter un autre gâteau à votre commande.";
     majDate(); majEstim();
   }
   function optionsSaveurs() {
@@ -504,28 +602,34 @@
     b.innerHTML =
       '<div class="gateau__tete"><p class="g-titre">Gâteau</p><button type="button" class="gateau__suppr">' + SVG_X + "Retirer</button></div>" +
       '<div class="row2">' +
-        '<div class="field"><label for="' + id + '-type">Type de gâteau <span class="req">*</span></label><select id="' + id + '-type" class="g-type">' + type.innerHTML + "</select></div>" +
-        '<div class="field"><label for="' + id + '-parts" class="g-parts-lbl">Nombre de parts <span class="req">*</span></label><select id="' + id + '-parts" class="g-parts" data-mode="gateau">' + OPT_GATEAU + "</select></div>" +
+        '<div class="field"><label for="' + id + '-type">Type de gâteau ou cookies <span class="req">*</span></label><select id="' + id + '-type" class="g-type">' + type.innerHTML + "</select></div>" +
+        '<div class="field g-parts-wrap"><label for="' + id + '-parts" class="g-parts-lbl">Nombre de parts <span class="req">*</span></label><select id="' + id + '-parts" class="g-parts" data-mode="gateau">' + OPT_GATEAU + "</select></div>" +
       "</div>" +
-      '<div class="row2">' +
+      '<div class="row2 g-saveur-row">' +
         '<div class="field"><label for="' + id + '-saveur" class="g-saveur-lbl">Saveur <span class="req">*</span></label><select id="' + id + '-saveur" class="g-saveur" data-mode="gateau">' + optionsSaveurs() + "</select></div>" +
         '<div class="field"><label for="' + id + '-prec" class="g-prec-lbl">Précision <span class="opt">(facultatif)</span></label><input type="text" id="' + id + '-prec" class="g-prec" maxlength="120" placeholder="Ex. éclats de noisette"></div>' +
       "</div>" +
-      '<div class="field g-base-box" hidden><label for="' + id + '-base">Base du cookie fourré <span class="req">*</span></label><select id="' + id + '-base" class="g-base"><option value="">Choisir…</option><option value="Chocolat noir">Chocolat noir</option><option value="Chocolat blanc">Chocolat blanc</option></select></div>';
+      '<div class="field g-base-box" hidden><label for="' + id + '-base">Base du cookie fourré <span class="req">*</span></label><select id="' + id + '-base" class="g-base"><option value="">Choisir…</option><option value="Chocolat noir">Chocolat noir</option><option value="Chocolat blanc">Chocolat blanc</option></select></div>' +
+      '<div class="cookie-builder" hidden>' + cookieBuilderHTML("cookie-total-" + id) + '</div>';
     autres.appendChild(b);
-    var gT = b.querySelector(".g-type"), gP = b.querySelector(".g-parts"), gS = b.querySelector(".g-saveur");
+    var gT = b.querySelector(".g-type"), gP = b.querySelector(".g-parts"), gS = b.querySelector(".g-saveur"), gCB = b.querySelector(".cookie-builder");
     gT.value = ""; gP.value = "";
+    wireStepper(gCB);
     function majBase() { b.querySelector(".g-base-box").hidden = !(gT.value === "cookies" && GOURMANDS[gS.value]); }
     gT.addEventListener("change", function () {
-      majParts(gT, gP, b.querySelector(".g-parts-lbl"));
       var ck = gT.value === "cookies";
-      if (ck !== (gS.getAttribute("data-mode") === "cookies")) {
-        gS.innerHTML = ck ? optionsCookies() : optionsSaveurs();
-        gS.value = ""; gS.setAttribute("data-mode", ck ? "cookies" : "gateau");
-        b.querySelector(".g-saveur-lbl").innerHTML = (ck ? "Saveur du cookie" : "Saveur") + ' <span class="req">*</span>';
-        b.querySelector(".g-prec-lbl").innerHTML = 'Précision <span class="opt">(facultatif)</span>';
+      b.querySelector(".g-parts-wrap").hidden = ck;
+      b.querySelector(".g-saveur-row").hidden = ck;
+      b.querySelector(".g-base-box").hidden = true;
+      gCB.hidden = !ck;
+      if (!ck) {
+        majParts(gT, gP, b.querySelector(".g-parts-lbl"));
+        if (gS.getAttribute("data-mode") === "cookies") {
+          gS.innerHTML = optionsSaveurs(); gS.value = ""; gS.setAttribute("data-mode", "gateau");
+          b.querySelector(".g-saveur-lbl").innerHTML = 'Saveur <span class="req">*</span>';
+        }
       }
-      majBase(); majDate(); majEstim();
+      majDate(); majEstim();
     });
     gP.addEventListener("change", majEstim);
     gS.addEventListener("change", function () {
@@ -547,7 +651,7 @@
     if (q.get("produit")) $("message").value = "Création qui m'inspire : " + q.get("produit") + "\n";
   } catch (e) {}
 
-  type.addEventListener("change", function () { majParts(type, parts, $("lbl-parts")); majCookies1(); majDate(); majEstim(); });
+  type.addEventListener("change", function () { if (type.value !== "cookies") majParts(type, parts, $("lbl-parts")); majCookies1(); majDate(); majEstim(); });
   parts.addEventListener("change", majEstim);
   date.addEventListener("change", majDate);
   form.querySelectorAll("input[name=mode]").forEach(function (r) { r.addEventListener("change", majMode); });
@@ -555,14 +659,23 @@
 
   /* Saveurs : « Autre, précisez » rend la précision obligatoire */
   var savAutre = $("saveur-autre"), savLbl = $("lbl-saveur-autre");
-  function saveur() { var r = form.querySelector(type.value === "cookies" ? "input[name=cookie]:checked" : "input[name=saveur]:checked"); return r ? r.value : ""; }
-  function base1() { var r = form.querySelector("input[name=base]:checked"); return r ? r.value : ""; }
+  function saveur() { var r = form.querySelector("input[name=saveur]:checked"); return r ? r.value : ""; }
   function majCookies1() {
     var ck = type.value === "cookies";
-    $("champ-saveurs").hidden = ck; $("champ-cookies").hidden = !ck;
-    $("champ-base").hidden = !(ck && GOURMANDS[saveur()]);
-    if (ck) { savLbl.innerHTML = 'Une précision ? <span class="opt">(facultatif)</span>'; savAutre.required = false; savAutre.placeholder = "Ex. emballage cadeau, mot à ajouter"; }
-    else { savAutre.placeholder = "Écrivez-nous la saveur que vous voulez"; majSaveur(true); }
+    $("champ-saveurs").hidden = ck;
+    $("champ-cookies").hidden = !ck;
+    $("champ-parts").hidden = ck;
+    $("champ-base").hidden = true;
+    if (ck) {
+      parts.required = false;
+      savLbl.innerHTML = 'Une précision ? <span class="opt">(facultatif)</span>';
+      savAutre.required = false;
+      savAutre.placeholder = "Ex. emballage cadeau, mot à ajouter";
+    } else {
+      parts.required = true;
+      savAutre.placeholder = "Écrivez-nous la saveur que vous voulez";
+      majSaveur(true);
+    }
   }
   function majSaveur(sansFocus) {
     var a = saveur() === "autre";
@@ -571,7 +684,7 @@
     if (a && sansFocus !== true) savAutre.focus();
   }
   form.querySelectorAll("input[name=saveur]").forEach(function (r) { r.addEventListener("change", majSaveur); });
-  form.querySelectorAll("input[name=cookie]").forEach(function (r) { r.addEventListener("change", function () { majCookies1(); majEstim(); }); });
+  wireStepper($("champ-cookies"));
   majCookies1();
 
   function erreur(msg) { var s = $("statut"); s.className = "statut err"; s.innerHTML = msg; }
@@ -580,19 +693,33 @@
     e.preventDefault();
     var s = $("statut"); s.className = "statut"; s.textContent = "";
     var nom = $("nom").value.trim(), tel = $("tel").value.trim(), email = $("email").value.trim();
-    if (!type.value || !parts.value || !date.value || !nom || !tel || (mode() === "livraison" && !adresse.value.trim())) {
-      erreur("Merci de remplir les champs marqués d'une étoile (*)."); return;
+    if (!type.value || (type.value !== "cookies" && !parts.value) || !date.value || !nom || !tel || (mode() === "livraison" && !adresse.value.trim())) {
+      erreur("Merci de remplir les champs marqués d’une étoile (*)."); return;
     }
-    if (!saveur()) { erreur(type.value === "cookies" ? "Merci de choisir la saveur du cookie." : "Merci de choisir une saveur (ou « Autre, précisez »)."); return; }
-    if (type.value === "cookies" && GOURMANDS[saveur()] && !base1()) { erreur("Merci de choisir la base du cookie fourré (chocolat noir ou blanc)."); return; }
-    if (saveur() === "autre" && !savAutre.value.trim()) { erreur("Merci de préciser la saveur souhaitée."); savAutre.focus(); return; }
+    if (type.value === "cookies") {
+      var cks1 = collectCookies($("champ-cookies"));
+      if (!cks1.length) { erreur("Merci d’ajouter au moins un cookie à votre commande."); return; }
+      for (var ci = 0; ci < cks1.length; ci++) {
+        if (GOURMANDS[cks1[ci].saveur] && !cks1[ci].base) { erreur("Merci de choisir la base pour le cookie " + cks1[ci].saveur + " (chocolat noir ou blanc)."); return; }
+      }
+    } else {
+      if (!saveur()) { erreur("Merci de choisir une saveur (ou « Autre, précisez »)."); return; }
+      if (saveur() === "autre" && !savAutre.value.trim()) { erreur("Merci de préciser la saveur souhaitée."); savAutre.focus(); return; }
+    }
     var gs = gateaux();
     for (var i = 1; i < gs.length; i++) {
       var g = gs[i];
-      if (!g.type || !g.parts) { erreur("Gâteau " + g.num + " : merci de choisir le type et le nombre de parts."); g.bloc.querySelector(g.type ? ".g-parts" : ".g-type").focus(); return; }
-      if (!g.saveur) { erreur("Gâteau " + g.num + " : merci de choisir une saveur."); g.bloc.querySelector(".g-saveur").focus(); return; }
-      if (g.saveur === "autre" && !g.prec) { erreur("Gâteau " + g.num + " : merci de préciser la saveur souhaitée."); g.bloc.querySelector(".g-prec").focus(); return; }
-      if (g.type === "cookies" && GOURMANDS[g.saveur] && !g.base) { erreur("Gâteau " + g.num + " : merci de choisir la base du cookie fourré (chocolat noir ou blanc)."); g.bloc.querySelector(".g-base").focus(); return; }
+      if (!g.type) { erreur("Gâteau " + g.num + " : merci de choisir le type."); g.bloc.querySelector(".g-type").focus(); return; }
+      if (g.type === "cookies") {
+        if (!g.cookies || !g.cookies.length) { erreur("Gâteau " + g.num + " : merci d’ajouter au moins un cookie."); return; }
+        for (var cj = 0; cj < g.cookies.length; cj++) {
+          if (GOURMANDS[g.cookies[cj].saveur] && !g.cookies[cj].base) { erreur("Gâteau " + g.num + " : merci de choisir la base pour " + g.cookies[cj].saveur + "."); return; }
+        }
+      } else {
+        if (!g.parts) { erreur("Gâteau " + g.num + " : merci de choisir le nombre de parts."); g.bloc.querySelector(".g-parts").focus(); return; }
+        if (!g.saveur) { erreur("Gâteau " + g.num + " : merci de choisir une saveur."); g.bloc.querySelector(".g-saveur").focus(); return; }
+        if (g.saveur === "autre" && !g.prec) { erreur("Gâteau " + g.num + " : merci de préciser la saveur souhaitée."); g.bloc.querySelector(".g-prec").focus(); return; }
+      }
     }
     if (date.value < date.min) { erreur("La date choisie est trop proche : " + aide.textContent); return; }
     if (!$("consent").checked) { erreur("Merci de cocher la case d'accord pour que Lise puisse vous recontacter."); return; }
@@ -600,27 +727,40 @@
 
     var p = PRIX[parts.value];
     var lignes = ["COMMANDE CAKE DÉLICE"];
+    function lignesCookies(g) {
+      if (!g.cookies) return;
+      g.cookies.forEach(function (c) {
+        var txt = c.qty + " × " + c.saveur + " (" + PRIX_COOKIE[c.saveur] + " € pièce)";
+        if (GOURMANDS[c.saveur] && c.base) txt += ", base " + c.base.toLowerCase();
+        lignes.push("  - " + txt);
+      });
+    }
     if (gs.length === 1) {
       if (type.value === "cookies") {
-        var pu = PRIX_COOKIE[gs[0].saveur], nc = nbCookies(parts.value);
-        lignes.push("Type : Cookies", "Nombre : " + LIB_PARTS[parts.value], "Saveur : " + libSaveur(gs[0]), "Prix : " + pu + " € pièce" + (nc ? ", soit " + (nc * pu) + " €" : " (nombre à préciser, offre 3 achetés le 4e offert à appliquer)"));
-        var o1 = offreCookies(gs);
-        if (o1.offerts) lignes.push("Offre 3 achetés, le 4e offert : " + libOfferts(o1), "Total : " + (nc * pu - o1.remise) + " €");
+        var g1 = gs[0], pl1 = prixLigne(g1), o1 = offreCookies(gs);
+        lignes.push("Type : Cookies", "Assortiment :");
+        lignesCookies(g1);
+        lignes.push("Sous-total : " + pl1 + " €");
+        if (o1.offerts) lignes.push("Offre 3 achetés, le 4e offert : " + libOfferts(o1), "Total : " + (pl1 - o1.remise) + " €");
+        if (g1.prec) lignes.push("Précision : " + g1.prec);
       } else {
         lignes.push("Type : " + LIB_TYPE[type.value], "Parts : " + LIB_PARTS[parts.value] + (p ? " (prix de base " + p + " €)" : ""), "Saveur : " + libSaveur(gs[0]));
       }
     } else {
-      var tot = 0, sansT = false, avecCookies = false;
+      var tot = 0, sansT = false;
       lignes.push(gs.length + " gâteaux :");
       gs.forEach(function (g) {
-        var pl = prixLigne(g), suite;
-        if (pl) tot += pl; else if (g.type === "cookies") avecCookies = true; else sansT = true;
-        if (g.type === "cookies") suite = " — " + PRIX_COOKIE[g.saveur] + " € pièce" + (pl ? ", soit " + pl + " €" : "");
-        else suite = pl ? " — prix de base " + pl + " €" : "";
-        lignes.push("Gâteau " + g.num + " : " + LIB_TYPE[g.type] + ", " + LIB_PARTS[g.parts] + " — Saveur : " + libSaveur(g) + suite);
+        var pl = prixLigne(g);
+        if (pl) tot += pl; else if (g.type !== "cookies") sansT = true;
+        if (g.type === "cookies" && g.cookies) {
+          lignes.push("Gâteau " + g.num + " : Cookies" + (pl ? " — " + pl + " €" : ""));
+          lignesCookies(g);
+        } else {
+          var suite = pl ? " — prix de base " + pl + " €" : "";
+          lignes.push("Gâteau " + g.num + " : " + LIB_TYPE[g.type] + ", " + LIB_PARTS[g.parts] + " — Saveur : " + libSaveur(g) + suite);
+        }
       });
       var hors = [];
-      if (avecCookies) hors.push("cookies dont le nombre est à préciser");
       if (sansT) hors.push("gâteau dont la taille reste à choisir");
       var oc = offreCookies(gs);
       if (oc.offerts) { lignes.push("Offre cookies (3 achetés, le 4e offert, le moins cher offert) : " + libOfferts(oc)); tot -= oc.remise; }
