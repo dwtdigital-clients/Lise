@@ -160,7 +160,7 @@
     <div class="cmd__grid">
 
       <div class="card">
-        <form id="form" novalidate>
+        <form id="form" novalidate data-dwt-succes>
           <div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
           <fieldset class="fset" data-repere="Partie 1 « Votre gâteau »">
@@ -792,6 +792,7 @@
       .then(function () {
         form.style.display = "none";
         $("merci").classList.add("on");
+        try { if (window.dwtTrack) window.dwtTrack("commande"); } catch (e) {}
         window.scrollTo({ top: document.querySelector(".cmd").offsetTop - 80, behavior: "smooth" });
       })
       .catch(function () {
@@ -801,5 +802,6 @@
   });
 })();
 </script>
+<script src="https://dwtdigital.fr/tracker.js" data-mode="exempt" defer></script>
 </body>
 </html>
