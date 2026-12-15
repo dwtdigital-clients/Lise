@@ -19,9 +19,8 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#FBF6EF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Jost:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/cake.css">
 <style>
 .legal{padding:clamp(32px,5vw,64px) 0 clamp(48px,7vw,88px);}
@@ -102,17 +101,16 @@
       <p>Pour fonctionner, le site s'appuie sur des prestataires techniques reconnus, qui ne peuvent utiliser vos données que pour le service rendu&nbsp;:</p>
       <dl>
         <dt>Cloudflare</dt><dd>hébergement du site et du serveur qui reçoit les commandes (États-Unis, serveurs mondiaux)</dd>
-        <dt>Supabase</dt><dd>base de données où sont enregistrées les demandes de commande et les statistiques de visite (États-Unis)</dd>
-        <dt>Resend</dt><dd>envoi à Lise de l'e-mail contenant votre demande de commande (États-Unis)</dd>
+        <dt>Supabase</dt><dd>base de données où sont enregistrées les demandes de commande et les statistiques de visite (serveurs dans l'Union européenne, en Suède)</dd>
+        <dt>Resend</dt><dd>envoi à Lise de l'e-mail contenant votre demande de commande (envoi depuis l'Union européenne, en Irlande&nbsp;; société américaine)</dd>
         <dt>Zoho</dt><dd>messagerie contact@cake-delice.fr (centre de données dans l'Union européenne)</dd>
-        <dt>Google Fonts</dt><dd>affichage des polices d'écriture du site&nbsp;: votre navigateur les charge depuis les serveurs de Google, qui reçoivent alors votre adresse IP (États-Unis)</dd>
         <dt>Stripe</dt><dd>paiement par carte en ligne, lorsqu'il sera proposé (Stripe Payments Europe, Irlande)</dd>
       </dl>
     </div>
 
     <div data-repere="Transferts hors UE">
       <h2><span>4.</span>Transferts hors de l'Union européenne</h2>
-      <p>Certains de ces prestataires sont des sociétés américaines. Ces transferts sont encadrés par les garanties prévues par le RGPD&nbsp;: le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou les clauses contractuelles types de la Commission européenne.</p>
+      <p>Vos demandes de commande sont stockées dans l'Union européenne. Certains prestataires sont toutefois des sociétés américaines (Cloudflare, Supabase, Resend). Ces transferts sont encadrés par les garanties prévues par le RGPD&nbsp;: le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou les clauses contractuelles types de la Commission européenne.</p>
     </div>
 
     <div data-repere="Durées de conservation">
@@ -128,7 +126,7 @@
 
     <div data-repere="Cookies">
       <h2><span>6.</span>Cookies</h2>
-      <p>Ce site ne dépose <strong>aucun cookie</strong> et n'utilise aucun traceur publicitaire. C'est pour cela qu'aucune fenêtre de consentement ne s'affiche. Si vous payez un jour par carte en ligne, la page de paiement de Stripe (sur stripe.com) peut utiliser ses propres cookies, nécessaires à la sécurité du paiement et à la lutte contre la fraude.</p>
+      <p>Ce site ne dépose <strong>aucun cookie</strong> et n'utilise aucun traceur publicitaire. Ses polices d'écriture sont hébergées sur le site lui-même&nbsp;: aucune donnée n'est envoyée à Google pour les afficher. C'est pour cela qu'aucune fenêtre de consentement ne s'affiche. Si vous payez un jour par carte en ligne, la page de paiement de Stripe (sur stripe.com) peut utiliser ses propres cookies, nécessaires à la sécurité du paiement et à la lutte contre la fraude.</p>
     </div>
 
     <div data-repere="Vos droits">
