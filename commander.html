@@ -38,6 +38,35 @@
 .field textarea{min-height:110px;resize:vertical;}
 .field .aide{font-size:12.5px;color:var(--text-muted);}
 .field .aide.warn{color:var(--accent);font-weight:600;}
+/* Calendrier du site : jours de préparation (hachurés) et fermetures (grisés) */
+.calp{display:flex;gap:12px;align-items:center;background:var(--rose-soft);border-radius:16px;padding:12px 14px;}
+.calp .ic{width:38px;height:38px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-size:20px;}
+.calp p{font-size:13.5px;line-height:1.4;margin:0;}.calp b{font-weight:600;}
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 12px 12px;max-width:440px;}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.cal-h b{font-family:var(--font-ital);font-style:italic;font-weight:600;font-size:23px;color:var(--accent);}
+.cal-nav{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:18px;background:#fff;cursor:pointer;font-family:var(--font);}
+.cal-nav:disabled{opacity:.3;cursor:default;}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-dow{font-size:11.5px;font-weight:600;color:var(--text-muted);text-align:center;padding:4px 0 6px;}
+.cal-d{height:48px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:500;font-family:var(--font);border:0;padding:0;background:none;color:inherit;}
+.cal-d small{font-size:8.5px;font-weight:600;margin-top:1px;text-transform:uppercase;letter-spacing:.02em;}
+.cal-d.ok{background:#fff;border:1.5px solid var(--line);color:var(--text);cursor:pointer;transition:border-color .15s,background .15s;}
+.cal-d.ok:hover,.cal-d.ok:focus-visible{border-color:var(--accent);outline:none;}
+.cal-d.past{color:#cbbdb5;}
+.cal-d.prepa{background:repeating-linear-gradient(135deg,#FCEEEC 0 6px,#F8E2DF 6px 12px);color:#b48b8b;}
+.cal-d.prepa small{color:#b06b78;}
+.cal-d.ferme{background:#f1ece6;color:#b9aea6;}.cal-d.ferme small{color:#9d9088;}
+.cal-d.today{outline:1.5px dashed #d9b9b9;outline-offset:-3px;}
+.cal-d.sel{background:var(--accent);color:#fff;border:0;box-shadow:0 8px 16px -8px rgba(142,44,72,.8);}
+.cal-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;color:var(--text-muted);}
+.cal-leg i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:6px;}
+.cal-leg .l1{background:#fff;border:1.5px solid var(--line);}.cal-leg .l2{background:repeating-linear-gradient(135deg,#FCEEEC 0 3px,#F2D3CF 3px 6px);}.cal-leg .l3{background:#e9e2da;}
+.cal-ferm{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;line-height:1.45;}
+.cal-ferm b{color:var(--accent);font-weight:600;}
+.cal-choisie{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--accent);border-radius:14px;padding:11px 14px;font-size:14.5px;max-width:440px;}
+.cal-choisie .ck{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none;}
+.cal-choisie b{font-weight:600;}
 .choix{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .choix label{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s;}
 .choix input{accent-color:var(--accent);margin-top:3px;width:18px;height:18px;flex-shrink:0;}
@@ -243,8 +272,11 @@
             </div>
             <div class="field">
               <label for="date">Date souhaitée <span class="req">*</span></label>
-              <input type="date" id="date" name="date" required>
-              <span class="aide" id="aide-date">Prévoyez au moins 2 jours (bento, cookies) et 5 jours pour un layer cake.</span>
+              <input type="hidden" id="date" name="date">
+              <div class="calp" id="cal-prep" aria-live="polite"></div>
+              <div class="cal" id="cal" role="group" aria-label="Calendrier : choisissez votre date"></div>
+              <div class="cal-choisie" id="cal-choisie" hidden></div>
+              <span class="aide" id="aide-date">Les jours hachurés ne sont pas fermés : c'est le temps qu'il faut à Lise pour préparer votre gâteau.</span>
             </div>
             <div class="field">
               <label for="theme">Thème, couleurs</label>
@@ -487,23 +519,74 @@
     return h + "</optgroup>";
   }
 
-  function isoDans(jours) {
-    var d = new Date(); d.setDate(d.getDate() + jours);
-    var m = String(d.getMonth() + 1).padStart(2, "0"), j = String(d.getDate()).padStart(2, "0");
-    return d.getFullYear() + "-" + m + "-" + j;
-  }
+  /* ---- Calendrier du site (remplace le calendrier du téléphone) ----
+     FERMETURES : périodes où Lise ne livre pas (mêmes dates côté serveur, worker-live/build.py). */
+  var FERMETURES = [{ du: "2026-12-21", au: "2026-12-28", texte: "Fermeture du 21 au 28 décembre", retour: "de retour le mardi 29 décembre" }];
+  var MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  var JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function deIso(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function isoDans(jours) { var d = new Date(); d.setDate(d.getDate() + jours); return iso(d); }
+  function ferme(s) { for (var i = 0; i < FERMETURES.length; i++) if (s >= FERMETURES[i].du && s <= FERMETURES[i].au) return FERMETURES[i]; return null; }
+  function joli(s) { var d = deIso(s); return JOURS[d.getDay()] + " " + d.getDate() + " " + MOIS[d.getMonth()]; }
   function delaiMin() { return gateaux().some(function (g) { return g.type === "layer" || g.type === "surmesure"; }) ? 5 : 2; }
+  function premiereDate() { var d = deIso(isoDans(delaiMin())); while (ferme(iso(d))) d.setDate(d.getDate() + 1); return iso(d); }
+  var NOMS = { layer: ["Layer cake", "🎂"], surmesure: ["Gâteau sur-mesure", "🎂"], bento: ["Bento cake", "🍰"], cookies: ["Cookies", "🍪"], autre: ["Pâtisserie", "🧁"] };
+  var calMois = null;
   function majDate() {
-    var min = isoDans(delaiMin());
+    var dl = delaiMin(), min = isoDans(dl), prem = premiereDate();
     date.min = min;
-    if (date.value && date.value < min) {
-      aide.textContent = "Pour ce type de gâteau, choisissez une date à partir du " + min.split("-").reverse().join("/") + ".";
+    var gs = gateaux().filter(function (g) { return g.type; });
+    var cle = gs.some(function (g) { return g.type === "layer"; }) ? "layer" : gs.some(function (g) { return g.type === "surmesure"; }) ? "surmesure" : gs.length ? gs[0].type : "";
+    var nom = NOMS[cle] || ["Votre gâteau", "🎂"];
+    var prep = $("cal-prep");
+    if (!cle) prep.innerHTML = '<div class="ic">🎂</div><p><b>Temps de préparation : 2 jours</b> (bento, cookies), <b>5 jours</b> pour un layer cake.<br>Choisissez votre gâteau, le calendrier s’adapte.</p>';
+    else prep.innerHTML = '<div class="ic">' + nom[1] + '</div><p><b>' + (gs.length > 1 ? "Votre commande" : nom[0]) + " : " + dl + ' jours de préparation.</b><br>Première date possible : <b>' + joli(prem) + '</b>.</p>';
+    // une date déjà choisie qui n'est plus possible (gâteau changé) est retirée
+    if (date.value && (date.value < min || ferme(date.value))) {
+      date.value = "";
+      aide.textContent = "Avec ce gâteau, la première date possible est le " + joli(prem) + " : merci de choisir à nouveau votre date.";
       aide.classList.add("warn");
-    } else {
-      aide.textContent = "Prévoyez au moins 2 jours (bento, cookies) et 5 jours pour un layer cake.";
+    } else if (!aide.classList.contains("warn") || date.value) {
+      aide.textContent = "Les jours hachurés ne sont pas fermés : c’est le temps qu’il faut à Lise pour préparer votre gâteau.";
       aide.classList.remove("warn");
     }
+    if (!calMois || (!date.value && iso(calMois).slice(0, 7) < prem.slice(0, 7))) { var p = deIso(date.value || prem); calMois = new Date(p.getFullYear(), p.getMonth(), 1); }
+    dessinerCal();
   }
+  function dessinerCal() {
+    var auj = iso(new Date()), min = date.min, y = calMois.getFullYear(), m = calMois.getMonth();
+    var moisAuj = new Date(); moisAuj = new Date(moisAuj.getFullYear(), moisAuj.getMonth(), 1);
+    var limite = new Date(moisAuj.getFullYear(), moisAuj.getMonth() + 11, 1);
+    var h = '<div class="cal-h"><button type="button" class="cal-nav" id="cal-prec" aria-label="Mois précédent"' + (calMois <= moisAuj ? " disabled" : "") + '>‹</button><b>' +
+      MOIS[m].charAt(0).toUpperCase() + MOIS[m].slice(1) + " " + y + '</b><button type="button" class="cal-nav" id="cal-suiv" aria-label="Mois suivant"' + (calMois >= limite ? " disabled" : "") + '>›</button></div><div class="cal-g">';
+    ["L", "M", "M", "J", "V", "S", "D"].forEach(function (x) { h += '<div class="cal-dow" aria-hidden="true">' + x + "</div>"; });
+    var dec = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
+    for (var k = 0; k < dec; k++) h += "<div></div>";
+    for (var j = 1; j <= n; j++) {
+      var s = iso(new Date(y, m, j)), cls, tag = "", lib, fz = ferme(s);
+      if (s < auj) { cls = "past"; lib = "passé"; }
+      else if (fz) { cls = "ferme"; tag = "fermé"; lib = "fermé"; }
+      else if (s < min) { cls = "prepa"; tag = "prépa"; lib = "temps de préparation"; }
+      else { cls = "ok"; lib = "disponible"; }
+      if (s === auj) cls += " today";
+      var sel = s === date.value;
+      if (sel) { cls = "ok sel"; tag = ""; }
+      h += cls.indexOf("ok") === 0
+        ? '<button type="button" class="cal-d ' + cls + '" data-d="' + s + '" aria-pressed="' + sel + '" aria-label="' + joli(s) + ", " + lib + '">' + j + "</button>"
+        : '<div class="cal-d ' + cls + '" aria-label="' + joli(s) + ", " + lib + '">' + j + (tag ? "<small>" + tag + "</small>" : "") + "</div>";
+    }
+    h += '</div><div class="cal-leg"><span><i class="l1"></i>Disponible</span><span><i class="l2"></i>Temps de préparation</span><span><i class="l3"></i>Fermé</span></div>';
+    FERMETURES.forEach(function (f) { if (f.au >= auj) h += '<div class="cal-ferm">✨ <b>' + f.texte + "</b> · " + f.retour + ".</div>"; });
+    var cal = $("cal"); cal.innerHTML = h;
+    var ch = $("cal-choisie");
+    if (date.value) { ch.hidden = false; ch.innerHTML = '<span class="ck">✓</span><span>Votre date : <b>' + joli(date.value) + "</b></span>"; } else ch.hidden = true;
+  }
+  $("cal").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button") : null; if (!b) return;
+    if (b.id === "cal-prec" || b.id === "cal-suiv") { calMois = new Date(calMois.getFullYear(), calMois.getMonth() + (b.id === "cal-suiv" ? 1 : -1), 1); dessinerCal(); $(b.id) && !$(b.id).disabled && $(b.id).focus(); return; }
+    if (b.dataset.d) { date.value = b.dataset.d; aide.classList.remove("warn"); majDate(); var nb = $("cal").querySelector('[data-d="' + date.value + '"]'); if (nb) nb.focus(); }
+  });
   function mode() { var r = form.querySelector("input[name=mode]:checked"); return r ? r.value : "livraison"; }
   function majMode() { var l = mode() === "livraison"; adresseBox.style.display = l ? "" : "none"; adresse.required = l; majEstim(); }
   var FIN_ESTIM = ". Le prix final dépend du modèle, des saveurs et de la décoration.";
@@ -652,7 +735,6 @@
 
   type.addEventListener("change", function () { if (type.value !== "cookies") majParts(type, parts, $("lbl-parts")); majCookies1(); majDate(); majEstim(); });
   parts.addEventListener("change", majEstim);
-  date.addEventListener("change", majDate);
   form.querySelectorAll("input[name=mode]").forEach(function (r) { r.addEventListener("change", majMode); });
   majDate(); majMode();
 
@@ -692,7 +774,7 @@
     e.preventDefault();
     var s = $("statut"); s.className = "statut"; s.textContent = "";
     var nom = $("nom").value.trim(), tel = $("tel").value.trim(), email = $("email").value.trim();
-    if (!type.value || (type.value !== "cookies" && !parts.value) || !date.value || !nom || !tel || (mode() === "livraison" && !adresse.value.trim())) {
+    if (!type.value || (type.value !== "cookies" && !parts.value) || !nom || !tel || (mode() === "livraison" && !adresse.value.trim())) {
       erreur("Merci de remplir les champs marqués d’une étoile (*)."); return;
     }
     if (type.value === "cookies") {
@@ -720,7 +802,9 @@
         if (g.saveur === "autre" && !g.prec) { erreur("Gâteau " + g.num + " : merci de préciser la saveur souhaitée."); g.bloc.querySelector(".g-prec").focus(); return; }
       }
     }
-    if (date.value < date.min) { erreur("La date choisie est trop proche : " + aide.textContent); return; }
+    if (!date.value) { erreur("Merci de choisir votre date dans le calendrier."); $("cal").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (date.value < date.min) { erreur("La date choisie est trop proche : la première date possible est le " + joli(premiereDate()) + "."); return; }
+    var fzd = ferme(date.value); if (fzd) { erreur(fzd.texte + " : merci de choisir une autre date."); return; }
     if (!$("consent").checked) { erreur("Merci de cocher la case d'accord pour que Lise puisse vous recontacter."); return; }
     if (!$("cgv").checked) { erreur("Merci d'accepter les conditions générales de vente (case juste en dessous)."); $("cgv").focus(); return; }
 
@@ -787,14 +871,15 @@
     var btn = $("envoyer"), label = btn.textContent;
     btn.disabled = true; btn.textContent = "Envoi en cours…";
     fetch(WORKER + "/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json().catch(function () { return {}; }); })
+      .then(function (r) { if (r.status === 409) { var ef = new Error("ferme"); ef.ferme = true; throw ef; } if (!r.ok) throw new Error("http " + r.status); return r.json().catch(function () { return {}; }); })
       .then(function () {
         form.style.display = "none";
         $("merci").classList.add("on");
         try { if (window.dwtTrack) window.dwtTrack("commande"); } catch (e) {}
         window.scrollTo({ top: document.querySelector(".cmd").offsetTop - 80, behavior: "smooth" });
       })
-      .catch(function () {
+      .catch(function (e) {
+        if (e && e.ferme) { erreur("Lise est fermée à la date choisie : merci de choisir une autre date dans le calendrier."); return; }
         erreur("L'envoi n'a pas abouti. Réessayez, ou contactez Lise directement : <a href=\"tel:+33782929694\" style=\"color:inherit;font-weight:700\">07 82 92 96 94</a> ou <a href=\"https://www.instagram.com/cakedelice26\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;font-weight:700\">Instagram</a>.");
       })
       .then(function () { btn.disabled = false; btn.textContent = label; });
