@@ -40,6 +40,7 @@
 .legal dt{font-weight:600;color:var(--text);font-size:15px;}
 .legal dd{margin:0;color:var(--text-muted);font-size:15.5px;overflow-wrap:anywhere;}
 @media(max-width:600px){.legal dl{grid-template-columns:1fr;gap:2px;}.legal dd{margin-bottom:10px;}}
+@media print{.appbar,.menu-mobile,footer{display:none!important;}.legal h2{break-after:avoid;}.legal li,.legal .garantie p{break-inside:avoid;}}
 </style>
 </head>
 <body data-page="Confidentialité">
@@ -70,7 +71,7 @@
     <div class="wrap"><span class="eyebrow">Informations légales</span><h1>Politique de <em>confidentialité</em></h1></div>
   </section>
   <section class="legal"><div class="wrap">
-    <p class="version">Dernière mise à jour&nbsp;: 15&nbsp;décembre 2026</p>
+    <p class="version">Dernière mise à jour&nbsp;: 30 décembre 2026</p>
     <div class="encart" data-repere="En bref">
       <p><strong>En bref.</strong> Vos informations servent uniquement à préparer et livrer votre commande, et à vous répondre. Elles ne sont jamais vendues ni utilisées pour de la publicité. Ce site ne dépose aucun cookie. Pour toute question ou demande sur vos données&nbsp;: <a href="mailto:contact@cake-delice.fr">contact@cake-delice.fr</a>.</p>
     </div>
@@ -83,40 +84,44 @@
 
     <div data-repere="Données collectées">
       <h2><span>2.</span>Quelles données, pour quoi faire&nbsp;?</h2>
-      <p><strong>Votre demande de commande</strong> (page Commander)&nbsp;: nom, téléphone, e-mail, mode de retrait ou de livraison, adresse de livraison le cas échéant, date souhaitée, détails du gâteau (taille, saveurs, thème, inscription, idées) et, si vous les indiquez, vos allergies.</p>
+      <p><strong>Votre commande ou votre demande de devis</strong> (page Commander, lien de paiement, téléphone ou message)&nbsp;: nom, téléphone, e-mail, mode de retrait ou de livraison, adresse de livraison le cas échéant, date souhaitée, détails du gâteau (taille, saveurs, thème, inscription, idées) et, si vous les indiquez, vos allergies.</p>
       <ul>
-        <li><strong>Pourquoi&nbsp;:</strong> étudier votre demande, vous recontacter pour la confirmer, préparer et livrer votre commande.</li>
+        <li><strong>Pourquoi&nbsp;:</strong> étudier votre demande, réserver votre date, confirmer, préparer et livrer votre commande, et vous rembourser si besoin.</li>
         <li><strong>Base légale&nbsp;:</strong> la préparation et l'exécution de votre commande (article 6.1.b du RGPD).</li>
         <li><strong>Allergies&nbsp;:</strong> ce sont des informations de santé. Vous choisissez librement de les indiquer, et elles servent uniquement à préparer un gâteau sans danger pour vous et vos invités (votre consentement explicite, article 9.2.a du RGPD).</li>
       </ul>
       <p><strong>Vos échanges avec nous</strong> (e-mail, téléphone, messages Instagram)&nbsp;: les informations que vous nous écrivez, pour vous répondre et suivre votre commande.</p>
-      <p><strong>Le paiement</strong>&nbsp;: aujourd'hui, l'acompte et le solde se règlent par virement, Wero, PayPal ou espèces (voir les <a href="/cgv">CGV</a>)&nbsp;; votre banque ou PayPal traitent alors vos données selon leurs propres règles. Lorsque le <strong>paiement par carte en ligne</strong> sera proposé, il se fera sur la page sécurisée de <strong>Stripe</strong>, notre prestataire de paiement&nbsp;: vos numéros de carte sont saisis chez Stripe et ne passent jamais par notre site ni par nos serveurs. Nous recevons seulement la confirmation du paiement, son montant et votre e-mail.</p>
+      <p><strong>Le paiement en ligne</strong>&nbsp;: il se fait sur la page sécurisée de <strong>Stripe</strong>. Vos numéros de carte sont saisis chez Stripe et ne passent jamais par notre site ni par nos serveurs. Nous transmettons à Stripe votre e-mail, le numéro de commande, le montant et, si vous payez la totalité, l'intitulé de la commande et la commune de livraison. Nous ne lui transmettons ni vos allergies, ni votre adresse, ni votre téléphone. Stripe nous indique ensuite si le paiement ou le remboursement est passé, et son montant. Base légale&nbsp;: l'exécution de votre commande (article 6.1.b du RGPD).</p>
+      <p>Pour la lutte contre la fraude et ses obligations légales, Stripe décide lui-même de l'usage de certaines données&nbsp;: voir la <a href="https://stripe.com/fr/privacy" target="_blank" rel="noopener">politique de confidentialité de Stripe</a>. Si vous réglez par virement, Wero ou PayPal, votre banque ou PayPal traite vos données selon ses propres règles.</p>
       <p><strong>La mesure d'audience, sans cookie</strong>&nbsp;: pour savoir quelles pages sont utiles, nous comptons les visites&nbsp;: page consultée, site ou lien d'où vous venez, type d'appareil, pays, et clics sur les boutons de contact ou de commande (avec le nom du bouton). Votre adresse IP n'est jamais enregistrée&nbsp;: elle sert seulement à calculer, à la volée, un code chiffré qui change chaque jour, pour ne pas compter deux fois la même visite. Rien n'est déposé sur votre appareil et aucun profil n'est constitué. Base légale&nbsp;: notre intérêt légitime à améliorer le site (statistiques exemptées de consentement selon les recommandations de la CNIL).</p>
-      <p><strong>La sécurité du site</strong>&nbsp;: votre adresse IP est utilisée pendant une heure au maximum pour bloquer les envois abusifs (robots, spam), puis effacée automatiquement. Base légale&nbsp;: notre intérêt légitime à protéger le site.</p>
+      <p><strong>La sécurité du site</strong>&nbsp;: votre adresse IP est utilisée pendant une heure au maximum pour bloquer les envois abusifs (robots, spam), puis effacée automatiquement. Quand vous payez une commande depuis la page Commander, l'outil anti-robot de Cloudflare (Turnstile) vérifie aussi, à partir de données techniques de votre navigateur et de votre adresse IP, que vous n'êtes pas un programme automatique. Base légale&nbsp;: notre intérêt légitime à protéger le site.</p>
     </div>
 
     <div data-repere="Destinataires">
       <h2><span>3.</span>Qui reçoit vos données&nbsp;?</h2>
-      <p>Seule <strong>Lise</strong> (Cake Délice) lit vos demandes de commande. <strong>DWT Digital</strong> y a accès uniquement pour faire fonctionner et sécuriser le site. Vos données ne sont <strong>jamais vendues</strong> ni transmises à des fins publicitaires.</p>
+      <p>Seule <strong>Lise</strong> (Cake Délice) lit vos commandes et vos demandes. <strong>DWT Digital</strong> y a accès uniquement pour faire fonctionner et sécuriser le site. Vos données ne sont <strong>jamais vendues</strong> ni transmises à des fins publicitaires.</p>
       <p>Pour fonctionner, le site s'appuie sur des prestataires techniques reconnus, qui ne peuvent utiliser vos données que pour le service rendu&nbsp;:</p>
       <dl>
-        <dt>Cloudflare</dt><dd>hébergement du site et du serveur qui reçoit les commandes (États-Unis, serveurs mondiaux)</dd>
-        <dt>Supabase</dt><dd>base de données où sont enregistrées les demandes de commande et les statistiques de visite (serveurs dans l'Union européenne, en Suède)</dd>
-        <dt>Resend</dt><dd>envoi à Lise de l'e-mail contenant votre demande de commande (envoi depuis l'Union européenne, en Irlande&nbsp;; société américaine)</dd>
+        <dt>Cloudflare</dt><dd>hébergement du site et des serveurs qui reçoivent les commandes (société américaine, serveurs mondiaux)&nbsp;; base de données des commandes payées en ligne (stockée dans l'Union européenne)</dd>
+        <dt>Supabase</dt><dd>base de données où sont enregistrées les demandes de devis et les statistiques de visite (serveurs dans l'Union européenne, en Suède)</dd>
+        <dt>Resend</dt><dd>envoi des e-mails&nbsp;: votre demande ou votre commande à Lise, votre confirmation et votre lien de paiement (envoi depuis l'Union européenne, en Irlande&nbsp;; société américaine)</dd>
         <dt>Zoho</dt><dd>messagerie contact@cake-delice.fr (centre de données dans l'Union européenne)</dd>
-        <dt>Stripe</dt><dd>paiement par carte en ligne, lorsqu'il sera proposé (Stripe Payments Europe, Irlande)</dd>
+        <dt>Stripe</dt><dd>paiement en ligne et remboursements (Stripe Payments Europe, Irlande&nbsp;; groupe américain)</dd>
       </dl>
     </div>
 
     <div data-repere="Transferts hors UE">
       <h2><span>4.</span>Transferts hors de l'Union européenne</h2>
-      <p>Vos demandes de commande sont stockées dans l'Union européenne. Certains prestataires sont toutefois des sociétés américaines (Cloudflare, Supabase, Resend). Ces transferts sont encadrés par les garanties prévues par le RGPD&nbsp;: le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou les clauses contractuelles types de la Commission européenne.</p>
+      <p>Vos commandes et vos demandes de devis sont stockées dans l'Union européenne. Certains prestataires sont toutefois des sociétés américaines ou appartiennent à un groupe américain (Cloudflare, Supabase, Resend, Stripe). Ces transferts sont encadrés par les garanties prévues par le RGPD&nbsp;: le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou les clauses contractuelles types de la Commission européenne.</p>
     </div>
 
     <div data-repere="Durées de conservation">
       <h2><span>5.</span>Combien de temps nous les gardons</h2>
       <ul>
-        <li><strong>Demandes de commande et échanges&nbsp;:</strong> 3&nbsp;ans après votre dernière commande ou votre dernier contact.</li>
+        <li><strong>Demandes de devis et échanges&nbsp;:</strong> 3&nbsp;ans après votre dernière commande ou votre dernier contact.</li>
+        <li><strong>Commandes payées en ligne de moins de 120&nbsp;€&nbsp;:</strong> 3&nbsp;ans après la date de la commande livrée ou retirée.</li>
+        <li><strong>Commandes payées en ligne de 120&nbsp;€ ou plus&nbsp;:</strong> 10&nbsp;ans après cette date, comme l'exige la loi (articles L213-1, D213-1 et D213-2 du Code de la consommation). Vos allergies, elles, sont effacées au bout de 3&nbsp;ans.</li>
+        <li><strong>Commandes et liens de paiement non réglés&nbsp;:</strong> environ 30&nbsp;jours.</li>
         <li><strong>Factures et pièces comptables&nbsp;:</strong> 10&nbsp;ans, comme l'exige la loi (article L123-22 du Code de commerce).</li>
         <li><strong>Statistiques de visite&nbsp;:</strong> 13&nbsp;mois au maximum.</li>
         <li><strong>Adresse IP utilisée contre les abus&nbsp;:</strong> 1&nbsp;heure au maximum.</li>
@@ -126,7 +131,7 @@
 
     <div data-repere="Cookies">
       <h2><span>6.</span>Cookies</h2>
-      <p>Ce site ne dépose <strong>aucun cookie</strong> et n'utilise aucun traceur publicitaire. Ses polices d'écriture sont hébergées sur le site lui-même&nbsp;: aucune donnée n'est envoyée à Google pour les afficher. C'est pour cela qu'aucune fenêtre de consentement ne s'affiche. Si vous payez un jour par carte en ligne, la page de paiement de Stripe (sur stripe.com) peut utiliser ses propres cookies, nécessaires à la sécurité du paiement et à la lutte contre la fraude.</p>
+      <p>Ce site ne dépose <strong>aucun cookie</strong> et n'utilise aucun traceur publicitaire. Ses polices d'écriture sont hébergées sur le site lui-même&nbsp;: aucune donnée n'est envoyée à Google pour les afficher. C'est pour cela qu'aucune fenêtre de consentement ne s'affiche. Pendant un paiement, votre navigateur retient seulement la référence de ce paiement, pour vous permettre de le reprendre&nbsp;; elle disparaît quand vous fermez l'onglet. La page de paiement de Stripe (sur stripe.com) peut utiliser ses propres cookies, nécessaires à la sécurité du paiement et à la lutte contre la fraude.</p>
     </div>
 
     <div data-repere="Vos droits">
@@ -145,7 +150,7 @@
 
     <div data-repere="Modifications">
       <h2><span>8.</span>Modifications</h2>
-      <p>Cette politique peut évoluer, par exemple à l'ouverture du paiement par carte en ligne. La date de dernière mise à jour figure en haut de la page.</p>
+      <p>Cette politique peut évoluer, par exemple si nous changeons de prestataire. La date de dernière mise à jour figure en haut de la page.</p>
     </div>
   </div></section>
 </main>

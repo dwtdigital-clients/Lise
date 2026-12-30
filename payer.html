@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payer ma commande — Cake Délice, Valence</title>
+<meta name="description" content="Votre commande Cake Délice, à confirmer.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF6EF">
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/cake.css">
+<style>
+.ok{padding:clamp(40px,8vw,96px) 0;}
+.ok__c{max-width:600px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,5vw,48px);text-align:center;}
+.ok__i{width:72px;height:72px;border-radius:50%;background:var(--rose-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+.ok h1{font-weight:700;font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;}
+.ok .btn[hidden]{display:none;}
+.ok p{color:var(--text-muted);margin:0 auto 18px;max-width:440px;}
+.ok dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;text-align:left;background:var(--bg);border-radius:var(--r-sm);padding:18px 20px;margin:0 0 24px;}
+.ok dt{color:var(--text-muted);}.ok dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
+.ok dl[hidden]{display:none;}
+#devis{text-align:left;}#devis[hidden]{display:none;}
+.choix{border:0;padding:0;margin:0 0 18px;display:grid;gap:10px;}.choix legend{font-weight:600;padding:0;margin-bottom:10px;}
+.choix label{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--r-sm);cursor:pointer;}
+.choix label:has(input:checked){border-color:var(--accent);background:var(--rose-soft);}
+.choix label>span{flex:1;font-weight:500;}.choix small{display:block;color:var(--text-muted);font-weight:400;font-size:14px;}.choix b{white-space:nowrap;}
+#devis input{accent-color:var(--accent);width:20px;height:20px;flex:none;margin:0;}
+.cgv{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin:0 0 14px;cursor:pointer;}.cgv a{color:var(--accent);text-decoration:underline;}
+#devis .err{color:#A4262C;font-weight:600;margin:0 0 12px;max-width:none;}#devis .err:empty{display:none;}
+#payer{width:100%;}#payer:disabled{opacity:.6;cursor:default;}#devis .fin{font-size:14px;text-align:center;margin:14px auto 0;}
+.tourne{animation:t 1.1s linear infinite;}@keyframes t{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.tourne{animation-duration:4s;}}
+</style>
+</head>
+<body data-page="Payer un devis">
+
+<header class="appbar" data-repere="En-tête (logo et menu)">
+  <div class="appbar__in">
+    <a class="marque" href="/">Cake Délice</a>
+    <nav class="appbar__nav" aria-label="Navigation principale">
+      <a href="/creations">Nos créations</a>
+      <a href="/histoire">Notre histoire</a>
+      <a href="/contact" class="actif">Contact</a>
+    </nav>
+    <div class="appbar__right">
+      <a class="btn btn--plein" href="/commander" style="min-height:44px;padding:0 22px;">Commander</a>
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="menu-mobile" id="menu-mobile" aria-label="Menu mobile" data-repere="Menu mobile">
+  <a href="/creations">Nos créations</a>
+  <a href="/histoire">Notre histoire</a>
+  <a href="/contact">Contact</a>
+  <a class="cmd" href="/commander">Commander</a>
+</nav>
+
+<main>
+  <section class="ok" data-repere="Paiement d'un devis"><div class="wrap"><div class="ok__c">
+    <div class="ok__i" id="ico"><svg class="tourne" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg></div>
+    <h1 id="titre" aria-live="polite">Un instant…</h1>
+    <p id="texte">Nous ouvrons votre commande.</p>
+    <form id="devis" hidden novalidate>
+      <dl id="recap"></dl>
+      <fieldset class="choix"><legend>Que souhaitez-vous régler&nbsp;?</legend>
+        <label><input type="radio" name="formule" value="acompte" checked><span>L'acompte de <span id="pc"></span><small id="reste"></small></span><b id="m-acompte"></b></label>
+        <label><input type="radio" name="formule" value="total"><span>La totalité<small>Rien à régler le jour J</small></span><b id="m-total"></b></label>
+      </fieldset>
+      <label class="cgv"><input type="checkbox" id="cgv"><span>J'accepte les <a href="/cgv" target="_blank" rel="noopener">conditions générales de vente</a>. Si j'annule, l'acompte reste acquis à Cake Délice, et le droit de rétractation ne s'applique pas à un gâteau fait pour vous.</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn--plein" id="payer" type="submit">Commander et payer</button>
+      <p class="fin" id="fin"></p>
+    </form>
+    <a class="btn btn--contour" id="lien" href="/" hidden>Retour à l'accueil</a>
+  </div></div></section>
+</main>
+
+<footer data-repere="Pied de page"><div class="wrap">
+  <div class="foot">
+    <div><div class="marque">Cake Délice</div><p style="margin:12px 0 0;max-width:280px">Pâtisserie artisanale à Valence. Layer cakes, bento cakes et gâteaux sur-mesure faits main.</p></div>
+    <div><h4>Navigation</h4><a href="/creations">Nos créations</a><a href="/histoire">Notre histoire</a><a href="/commander">Commander</a><a href="/contact">Contact</a></div>
+    <div><h4>Contact</h4><a href="tel:+33782929694">07 82 92 96 94</a><a href="mailto:contact@cake-delice.fr">contact@cake-delice.fr</a><a href="https://www.instagram.com/cakedelice26" target="_blank" rel="noopener">Instagram @cakedelice26</a><span style="display:block;margin-top:6px">Valence &amp; alentours (35 km)</span></div>
+  </div>
+  <div class="foot__bas"><span>© 2026 Cake Délice — Pâtisserie artisanale, Valence · <a href="/cgv">CGV</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a></span><span>Site créé par <a href="https://dwtdigital.fr" target="_blank" rel="noopener">DWT Digital</a></span></div>
+</div></footer>
+
+<script src="assets/cake.js"></script>
+<script src="assets/catalogue.js"></script>
+<script>
+(function () {
+  "use strict";
+  var API = location.hostname === "localhost" ? (localStorage.getItem("cake-api") || "http://localhost:8797") : "https://cake-paiement-reel.darellwilliampro1.workers.dev";
+  var $ = function (i) { return document.getElementById(i); }, C = window.CATALOGUE_CAKE, D = null;
+  // Le jeton est après le # : il ne part ni dans les journaux du serveur, ni dans les statistiques de visite
+  var jeton = location.hash.slice(1), retour = new URLSearchParams(location.search).get("retour");
+  try { if (jeton) sessionStorage.setItem("cake-devis", jeton); else jeton = sessionStorage.getItem("cake-devis") || ""; } catch (e) {}
+  var TEL = '<a href="tel:+33782929694" style="color:var(--accent);font-weight:600">07 82 92 96 94</a>';
+  var GATEAU = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7M2 21h20M4 16c1.3 1 2.7 1 4 0s2.7-1 4 0 2.7 1 4 0 2.7-1 4 0M12 12V8M12 5.5v-1"/></svg>';
+  var INFO = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>';
+  function ech(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function dire(t, x) { $("devis").hidden = true; $("ico").innerHTML = INFO; $("titre").textContent = t; $("texte").innerHTML = x; $("lien").hidden = false; }
+  function rang(a, b) { return "<dt>" + a + "</dt><dd>" + b + "</dd>"; }
+  function appel(chemin, corps) { return fetch(API + chemin, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) }).then(function (r) { return r.json().then(function (j) { return r.ok ? j : Promise.reject(j); }); }); }
+  var FIN = {
+    payee: ["C'est déjà réglé", "Votre commande est payée. Votre confirmation est dans vos e-mails."],
+    annule: ["Ce lien n'est plus valable", "Lise a pu vous en envoyer un nouveau. Un doute ? Appelez Lise au " + TEL + "."],
+    expire: ["Ce lien a expiré", "Votre date n'est plus gardée. Appelez Lise au " + TEL + " pour recevoir un nouveau lien."],
+    inconnu: ["Lien introuvable", "Vérifiez que vous avez ouvert le lien en entier, ou appelez Lise au " + TEL + "."]
+  };
+  function echec(j) { var f = j && FIN[j.error]; if (f) { dire(f[0], f[1]); return true; } return false; }
+  function formule() { return document.querySelector("input[name=formule]:checked").value; }
+  function maj() { $("payer").textContent = "Commander et payer " + C.euros(formule() === "total" ? D.total : D.acompte); }
+  function montrer(j) {
+    D = j;
+    var d = j.date.split("-"), jour = new Date(+d[0], d[1] - 1, +d[2]).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+    $("ico").innerHTML = GATEAU; $("titre").textContent = "Votre gâteau vous attend"; $("texte").textContent = retour ? "Votre paiement n'est pas terminé. Votre date est toujours gardée." : "Vérifiez votre commande, puis réglez par carte.";
+    $("recap").innerHTML = rang("Commande", j.numero) + rang("Gâteau", ech(j.quoi)) + rang("Date", jour) + rang(j.mode === "livraison" ? "Livraison" : "Retrait", j.mode === "livraison" ? ech(j.commune) + (j.livraison ? ", " + C.euros(j.livraison) : ", comprise") : "Sur rendez-vous") + rang("Allergies", j.allergies ? ech(j.allergies) : "Aucune signalée") + rang("Total", C.euros(j.total));
+    $("pc").textContent = C.ACOMPTE + "\u00a0%"; $("m-acompte").textContent = C.euros(j.acompte); $("m-total").textContent = C.euros(j.total); $("reste").textContent = "Puis " + C.euros(j.total - j.acompte) + " le jour J";
+    $("fin").innerHTML = "Votre date est gardée jusqu'au " + new Date(j.fin * 1000).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + ".<br>Une allergie à ajouter ou un détail à corriger ? Appelez Lise au " + TEL + " avant de payer.";
+    maj(); $("devis").hidden = false;
+  }
+  $("devis").addEventListener("change", maj);
+  $("devis").addEventListener("submit", function (e) {
+    e.preventDefault(); $("err").textContent = "";
+    if (!$("cgv").checked) { $("err").textContent = "Acceptez les conditions générales de vente pour continuer."; $("cgv").focus(); return; }
+    var b = $("payer"); b.disabled = true; b.textContent = "Ouverture du paiement…";
+    appel("/devis/payer", { d: jeton, formule: formule(), cgv: true }).then(function (j) { location.href = j.url; }).catch(function (j) {
+      b.disabled = false; maj(); if (!echec(j)) $("err").textContent = (j && j.message) || "Connexion impossible. Vérifiez votre réseau, puis réessayez.";
+    });
+  });
+  addEventListener("pageshow", function (e) { if (e.persisted && D) { $("payer").disabled = false; maj(); } });
+  addEventListener("hashchange", function () { location.reload(); });
+  if (!jeton) dire(FIN.inconnu[0], FIN.inconnu[1]);
+  else appel("/devis", { d: jeton }).then(montrer).catch(function (j) { if (!echec(j)) dire("Un souci technique", ((j && j.message) ? ech(j.message) : "Vérifiez votre connexion et rechargez la page.") + " Sinon, appelez Lise au " + TEL + "."); });
+})();
+</script>
+<script src="https://dwtdigital.fr/tracker.js" data-mode="exempt" defer></script>
+</body>
+</html>
