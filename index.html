@@ -68,8 +68,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,.tile:focus-visible{out
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-.menu-mobile{position:fixed;left:0;right:0;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;max-height:0;transition:max-height .35s var(--ease);}
-.menu-mobile.open{max-height:420px;}
+.menu-mobile{position:fixed;left:0;right:0;top:0;z-index:20;background:#fff;display:flex;flex-direction:column;overflow:hidden;max-height:0;transition:max-height .35s var(--ease);}
+.menu-mobile.open{max-height:420px;border-bottom:1px solid var(--line);}
 .menu-mobile a{padding:16px clamp(16px,4vw,32px);border-top:1px solid var(--line);font-weight:500;}
 .menu-mobile a.cmd{background:var(--accent);color:#fff;text-align:center;}
 
